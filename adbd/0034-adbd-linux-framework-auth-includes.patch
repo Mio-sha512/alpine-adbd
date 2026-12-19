@@ -1,0 +1,29 @@
+From add039e992b7ae2ea5dd2c91aba53e9ca0334576 Mon Sep 17 00:00:00 2001
+From: Mio Naganohara <mio@meow.business>
+Date: Sat, 19 Dec 2026 12:00:00 +0100
+Subject: [PATCH] adbd: guard framework auth protobuf includes on Linux
+
+android-tools 37.0.1 includes libadbd_auth and generated protobuf
+headers unconditionally for the auto-setup-over-wifi service, but the
+service itself is compiled only on Android. The standalone Linux tree
+does not provide either dependency. Gate the includes with the same
+platform condition.
+---
+ daemon/services.cpp | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/daemon/services.cpp b/daemon/services.cpp
+index 96f3a45..f3928cf 100644
+--- a/daemon/services.cpp
++++ b/daemon/services.cpp
+@@ -45,8 +45,10 @@
+ #include <cutils/sockets.h>
+ #include <log/log_properties.h>
+ 
++#if defined(__ANDROID__) && !defined(__ANDROID_RECOVERY__)
+ #include <adbd_auth.h>
+ #include <adbd_auth.pb.h>
++#endif
+ #include "adb.h"
+ #include "adb_auth.h"
+ #include "adb_io.h"

@@ -26,6 +26,7 @@ source="https://github.com/nmeum/android-tools/releases/download/$_upstream/andr
 	0031-adbd-linux-reboot-service.patch
 	0032-adbd-linux-no-tcp-fallback.patch
 	0033-adbd-linux-shell-tmpdir.patch
+	0034-adbd-linux-framework-auth-includes.patch
 	vendor-CMakeLists.txt
 	CMakeLists.adbd-daemon.txt
 	adbd-stubs.cpp
@@ -93,6 +94,7 @@ eb1a93e934d4fd29df6e2061ba0bf447568561764d758f4a5662c0e29370ffa9  ebb370ca83af19
 95a3cd48077ad19a47bbe5e8479b2bfa15f59a860fecf00143c0cdca46a7f2ad  0031-adbd-linux-reboot-service.patch
 3e0e0bb053e1aee5878f5ebc590a5e79339a75443553dec30522b90b1f4d9fde  0032-adbd-linux-no-tcp-fallback.patch
 9ecf0fac92a3013809ace88614194d2e2fd9e3cfd1803c3e86b84502adc3d3e0  0033-adbd-linux-shell-tmpdir.patch
+d8315b90ba0e807f44cd4d74da9fd37fb872e6a29166acf3dacf5a4f1f10845d  0034-adbd-linux-framework-auth-includes.patch
 412bd9b52039ec25fdcfe2903fa215f0e095cdd10965fef695c946c8f90dc1ff  vendor-CMakeLists.txt
 732c04a3fae40643614990cac695b580f26fdc5009893216bb26fe0e728a1b64  CMakeLists.adbd-daemon.txt
 ba7a4cd0c40056903d7a69e27d399aca62fbb597b17de57194660f468229dd47  adbd-stubs.cpp
